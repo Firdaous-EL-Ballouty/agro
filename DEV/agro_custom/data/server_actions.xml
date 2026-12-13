@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Entree "Facturer les BL selectionnes" dans le menu Actions des transferts -->
+    <record id="action_server_invoice_pickings" model="ir.actions.server">
+        <field name="name">Facturer les BL selectionnes</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_x_invoice_pickings()</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_production_form_view_inherit_agro" model="ir.ui.view">
+        <field name="name">mrp.production.form.inherit.agro</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Transformation et pertes" name="agro_transformation">
+                    <group>
+                        <group string="Poids réels (calculés)">
+                            <field name="poids_brut_reel"/>
+                            <field name="poids_apres_transformation"/>
+                            <field name="poids_sous_produits"/>
+                        </group>
+                        <group string="Pertes et rendement (calculés)">
+                            <field name="perte_kg"/>
+                            <field name="perte_nette_kg"/>
+                            <field name="taux_perte" widget="percentage"/>
+                            <field name="taux_perte_theorique" widget="percentage"/>
+                            <field name="ecart_taux_perte" widget="percentage"/>
+                        </group>
+                    </group>
+                    <group string="Coûts (lus dans la valorisation du stock)">
+                        <group>
+                            <field name="cout_initial_brut"/>
+                            <field name="cout_unitaire_avant"/>
+                        </group>
+                        <group>
+                            <field name="cout_unitaire_utile"/>
+                            <field name="cout_unitaire_apres"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

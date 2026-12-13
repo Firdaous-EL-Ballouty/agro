@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Formulaire du BL : prix unitaire et montant par ligne, lien vers la facture -->
+    <record id="view_picking_form_valued" model="ir.ui.view">
+        <field name="name">stock.picking.form.valued</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='move_ids_without_package']/list" position="inside">
+                <field name="x_sale_price_unit" readonly="1"/>
+                <field name="x_sale_amount" readonly="1" sum="Total HT"/>
+                <field name="x_unit_cost" readonly="1" optional="hide"/>
+            </xpath>
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="x_invoice_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Liste des BL : colonne Montant HT apres le statut -->
+    <record id="view_picking_tree_valued" model="ir.ui.view">
+        <field name="name">stock.picking.list.valued</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="x_total_amount" sum="Total HT"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
