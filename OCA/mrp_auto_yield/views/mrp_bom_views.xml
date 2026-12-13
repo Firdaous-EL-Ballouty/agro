@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_bom_form_auto_yield" model="ir.ui.view">
+        <field name="name">mrp.bom.form.auto.yield</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Rendement automatique" name="auto_yield">
+                    <group>
+                        <group string="Paramètres">
+                            <field name="x_auto_yield"/>
+                            <field name="x_driver_line_id"
+                                   domain="[('bom_id', '=', id)]"
+                                   invisible="not x_auto_yield"
+                                   required="x_auto_yield"/>
+                            <field name="x_default_yield" invisible="not x_auto_yield"/>
+                            <field name="x_history_count" invisible="not x_auto_yield"/>
+                        </group>
+                        <group string="Bornes de nettoyage de l'historique"
+                               invisible="not x_auto_yield">
+                            <field name="x_bounds_mode"/>
+                            <field name="x_auto_min_orders"
+                                   invisible="x_bounds_mode != 'auto'"/>
+                            <field name="x_yield_min"/>
+                            <field name="x_yield_max"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

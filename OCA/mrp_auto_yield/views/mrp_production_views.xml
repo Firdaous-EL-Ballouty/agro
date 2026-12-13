@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_production_form_auto_yield" model="ir.ui.view">
+        <field name="name">mrp.production.form.auto.yield</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_recalculate_estimate" type="object"
+                        string="Recalculer l'estimation"
+                        invisible="state not in ('draft', 'confirmed')"/>
+            </xpath>
+            <field name="bom_id" position="after">
+                <field name="x_fournisseur_id"/>
+                <field name="x_rendement_estime"/>
+                <field name="x_rendement_reel" invisible="state != 'done'"/>
+            </field>
+        </field>
+    </record>
+</odoo>
